@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import glob from 'glob';
+import { globSync } from 'glob';
 import { UserConfig as VitestUserConfig } from 'vitest/config';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -38,8 +38,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['excalibur'],
-          'game-core': glob.sync('./src/scripts/client/core/**/*.ts'),
-          'mini-arcade': glob.sync('./src/scripts/client/projects/miniArcade/**/*.ts'),
+          'game-core': globSync('./src/scripts/client/core/**/*.ts', { dotRelative: true }),
+          'mini-arcade': globSync('./src/scripts/client/projects/miniArcade/**/*.ts', { dotRelative: true }),
         },
       },
     },

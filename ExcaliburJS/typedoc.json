@@ -1,7 +1,15 @@
 {
-  "entryPoints": ["src/scripts"],
+  "entryPoints": [
+    "src/scripts"
+  ],
   "entryPointStrategy": "expand",
   "out": "dist/documentation",
   "tsconfig": "tsconfig.json",
-  "exclude": ["**/node_modules/**", "**/dist/**"]
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**"
+  ],
+  "plugin": [
+    "./typedoc-minimatch-compat.mjs"
+  ]
 }
